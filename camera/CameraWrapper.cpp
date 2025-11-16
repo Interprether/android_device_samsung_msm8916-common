@@ -24,7 +24,7 @@
 #define LOG_NDEBUG 0
 
 #define LOG_TAG "CameraWrapper"
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include <utils/threads.h>
 #include <utils/String8.h>
@@ -57,7 +57,7 @@ static struct hw_module_methods_t camera_module_methods = {
     .open = camera_device_open,
 };
 
-camera_module_t HAL_MODULE_INFO_SYM = {
+extern "C" camera_module_t HAL_MODULE_INFO_SYM __attribute__ ((visibility("default"))) = {
     .common = {
          .tag = HARDWARE_MODULE_TAG,
          .version_major = 1,
@@ -115,7 +115,7 @@ static char *camera_fixup_getparams(int id, const char *settings)
     android::CameraParameters params;
     params.unflatten(android::String8(settings));
 
-#if !LOG_NDEBUG
+#if !LOG_NDEBUG && defined(LOG_PARAMETERS)
     ALOGV("%s: original parameters:", __FUNCTION__);
     params.dump();
 #endif
