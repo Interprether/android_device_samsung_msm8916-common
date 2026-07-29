@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+
 #ifndef __INIT_MSM8916_BASE__H__
 #define __INIT_MSM8916_BASE__H__
 
@@ -23,35 +24,43 @@
 #include <fcntl.h>
 #include <unistd.h>
 
+#include <string>
+
 #include <android-base/file.h>
+#include <android-base/properties.h>
 #include <android-base/strings.h>
 
-#include <android-base/properties.h>
-#define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
-#include <sys/_system_properties.h>
-
-#include "vendor_init.h"
-#include "property_service.h"
 
 #define SIMSLOT_FILE "/proc/simslot_count"
 #define SERIAL_NUMBER_FILE "/efs/FactoryApp/serial_no"
 
-void property_override(char const prop[], char const value[]);
-void property_override_dual(char const system_prop[], char const vendor_prop[], char const value[]);
 
 int read_integer(const char* filename);
 
-void set_cdma_properties(const char *operator_alpha, const char *operator_numeric, const char * network);
+
+void set_cdma_properties(
+        const char* operator_alpha,
+        const char* operator_numeric,
+        const char* network);
+
 
 void set_dsds_properties();
 
 void set_gsm_properties();
+
 void set_lte_properties();
+
 void set_wifi_properties();
+
 
 void set_fingerprint();
 
+
 void set_common_properties();
-void set_target_properties(const char *device, const char *model);
+
+void set_target_properties(
+        const char* device,
+        const char* model);
+
 
 #endif /* __INIT_MSM8916_BASE__H__ */

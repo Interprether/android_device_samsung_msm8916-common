@@ -18,4 +18,5 @@
 
 void vendor_load_properties()
 {
+	set_common_properties();
 }
