@@ -17,7 +17,7 @@ COMMON_PATH := device/samsung/msm8916-common
 BOARD_VENDOR := samsung
 
 # Magisk Inclusion
-BOARD_MAGISK_INIT := true
+#BOARD_MAGISK_INIT := true
 
 # Inherit from common
 -include device/samsung/qcom-common/BoardConfigCommon.mk
@@ -75,11 +75,11 @@ BOARD_PROVIDES_BOOTLOADER_MESSAGE := false
 TARGET_BOOTLOADER_BOARD_NAME := MSM8916
 
 # Camera
-BOARD_GLOBAL_CFLAGS += -DMETADATA_CAMERA_SOURCE
-TARGET_HAS_LEGACY_CAMERA_HAL1 := true
-TARGET_PROVIDES_CAMERA_HAL := true
-TARGET_USE_VENDOR_CAMERA_EXT := true
-TARGET_USES_QTI_CAMERA_DEVICE := true
+#BOARD_GLOBAL_CFLAGS += -DMETADATA_CAMERA_SOURCE
+#TARGET_HAS_LEGACY_CAMERA_HAL1 := true
+#TARGET_PROVIDES_CAMERA_HAL := true
+#TARGET_USE_VENDOR_CAMERA_EXT := true
+#TARGET_USES_QTI_CAMERA_DEVICE := true
 
 # Display
 TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
@@ -105,8 +105,8 @@ BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE   := ext4
 BOARD_SYSTEMIMAGE_PARTITION_TYPE    := ext4
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
-BOARD_ROOT_EXTRA_FOLDERS := firmware firmware-modem persist efs
-BOARD_ROOT_EXTRA_SYMLINKS := /data/tombstones:/tombstones
+#BOARD_ROOT_EXTRA_FOLDERS := firmware firmware-modem persist efs
+#BOARD_ROOT_EXTRA_SYMLINKS := /data/tombstones:/tombstones
 
 # FM
 AUDIO_FEATURE_ENABLED_FM := true
@@ -136,21 +136,28 @@ BOARD_DTBTOOL_ARGS := -2
 BOARD_KERNEL_BASE := 0x80000000
 BOARD_KERNEL_IMAGE_NAME := zImage
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_SEPARATED_DT := true
+#BOARD_KERNEL_SEPARATED_DT := true
 BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
 BOARD_RAMDISK_OFFSET     := 0x02000000
 LZMA_RAMDISK_TARGETS := recovery
 TARGET_KERNEL_CONFIG := msm8916_sec_defconfig
 TARGET_KERNEL_SELINUX_CONFIG := selinux_defconfig
 TARGET_KERNEL_SELINUX_LOG_CONFIG := selinux_log_defconfig
-TARGET_KERNEL_SOURCE := kernel/samsung/msm8916
+TARGET_KERNEL_SOURCE := kernel/samsung/j5xn3g
+TARGET_KERNEL_CLANG_COMPILE := false
 TARGET_HAS_MEMFD_BACKPORT := true
-
+BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x02000000 --tags_offset 0x01e00000
+#DTBTOOL=$BUILD_KERNEL_DIR/tools/dtbTool
 # Kernel - Toolchain
 ifneq ($(wildcard $(BUILD_TOP)/prebuilts/gcc/$(HOST_OS)-x86/arm/arm-eabi-7.2/bin),)
     KERNEL_TOOLCHAIN := $(BUILD_TOP)/prebuilts/gcc/$(HOST_OS)-x86/arm/arm-eabi-7.2/bin
     KERNEL_TOOLCHAIN_PREFIX := arm-eabi-
 endif
+
+BUILD_BROKEN_DUP_RULES := true  # Allow duplicate rules to override them
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true # Builds deprecated elf files in vendor
+RELAX_USES_LIBRARY_CHECK=true
+
 
 # Malloc implementation
 MALLOC_SVELTE := true
@@ -164,7 +171,8 @@ TARGET_NEEDS_NETD_DIRECT_CONNECT_RULE := true
 
 # Partition sizes
 BOARD_BOOTIMAGE_PARTITION_SIZE      := 13631488
-BOARD_RECOVERYIMAGE_PARTITION_SIZE  := 15728640
+#BOARD_RECOVERYIMAGE_PARTITION_SIZE  := 15728640
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16777216
 BOARD_CACHEIMAGE_PARTITION_SIZE     := 314572800
 BOARD_FLASH_BLOCK_SIZE              := 131072
 
@@ -201,9 +209,24 @@ TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/rootdir/etc/fstab.qcom
 TARGET_RECOVERY_PIXEL_FORMAT	:= "RGB_565"
 
 # SELinux
-include device/qcom/sepolicy-legacy/sepolicy.mk
-    BOARD_SEPOLICY_DIRS += \
-    $(COMMON_PATH)/sepolicy/
+#include device/qcom/sepolicy-legacy/sepolicy.mk
+#    BOARD_SEPOLICY_DIRS += \
+#    $(COMMON_PATH)/sepolicy/
+#ifeq ($(TARGET_BUILD_VARIANT),user)
+#	SELINUX_IGNORE_NEVERALLOWS := true
+#endif
+#TARGET_USES_QCOM_SEPOLICY := true
+#include device/qcom/sepolicy-legacy-um/SEPolicy.mk
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+#SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
+
+# Qualcomm support
+TARGET_USES_QCOM_BSP := true
+HAVE_SYNAPTICS_I2C_RMI4_FW_UPGRADE   := true
+USE_DEVICE_SPECIFIC_QCOM_PROPRIETARY := true
+BOARD_USES_QCOM_HARDWARE := true
+
+
 
 # Shims
 TARGET_LD_SHIM_LIBS := \
@@ -217,14 +240,14 @@ TARGET_LD_SHIM_LIBS := \
     /system/vendor/lib/libgeofence.so|liblocadapterbase_shim.so \
     
 # Radio manifest
-DEVICE_MANIFEST_FILE += $(COMMON_PATH)/Manifest/treble-manifest.xml
-PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
+#DEVICE_MANIFEST_FILE += $(COMMON_PATH)/Manifest/treble-manifest.xml
+#PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
 
 # Bluetooth manifest
-DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-bluetooth.xml
+#DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-bluetooth.xml##
 
 # DRM manifest
-DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-drm.xml
+#DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-drm.xml
 
 # Time services
 BOARD_USES_QC_TIME_SERVICES := true

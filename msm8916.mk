@@ -93,7 +93,7 @@ PRODUCT_PACKAGES += \
     libmm-qcamera \
     camera.msm8916
 
-DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-camera.xml
+#DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-camera.xml
 
 # Connectivity Engine support
 PRODUCT_PACKAGES += \
@@ -205,10 +205,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/gpio-keys.kl
 
 # Keymaster
-PRODUCT_PACKAGES += \
-   android.hardware.keymaster@3.0-impl \
-   android.hardware.keymaster@3.0-service
-   DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-keymaster.xml
+#PRODUCT_PACKAGES += \
+#   android.hardware.keymaster@3.0-impl \
+#   android.hardware.keymaster@3.0-service
+#   DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-keymaster.xml
 
 # Lights
 PRODUCT_PACKAGES += \
@@ -348,7 +348,7 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0-service \
     sensors.msm8916
 
-DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-sensors.xml
+#DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-sensors.xml
     
  # Thermal
 PRODUCT_PACKAGES += \
@@ -357,7 +357,7 @@ PRODUCT_PACKAGES += \
     thermal.msm8916
     
    # Radio
-   DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-radio.xml
+#   DEVICE_MANIFEST_FILE += device/samsung/msm8916-common/Manifest/treble-manifest-radio.xml
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
