@@ -39,6 +39,9 @@ on early-init
     chmod 644 /proc/cmdline
 
 on early-boot
+#temporary log
+    write /data/stage_early_boot.txt "reached_early_boot"
+
     # set RLIMIT_MEMLOCK to 64MB
     setrlimit 8 67108864 67108864
     # Allow subsystem (modem etc) debugging
@@ -49,8 +52,15 @@ on early-boot
     write /sys/kernel/boot_adsp/boot 1
     chown root audio /sys/kernel/boot_adsp/boot
     setprop qcom.audio.init complete
+    #temporary get logs
+    mkdir /data/misc/logd 0770 logd log
+    chmod 0770 /data/misc/logd
+    chown logd log /data/misc/logd
 
 on boot
+#temporary log
+    write /data/stage_boot.txt "reached_boot"
+
     start vendor.rmt_storage
     chown bluetooth bluetooth /sys/module/bluetooth_power/parameters/power
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
@@ -81,6 +91,9 @@ on boot
 
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/device/extldo
     chmod 0660 /sys/class/rfkill/rfkill0/device/extldo
+
+    chown system system /dev/kgsl-3d0
+    chmod 0666 /dev/kgsl-3d0
 
     # Wifi firmware reload path
     chmod 0660 /sys/module/wlan/parameters/fwpath
@@ -369,6 +382,7 @@ on property:persist.usb.chgdisabled=0
     write /sys/class/power_supply/battery/charging_enabled 1
 
 on fs
+
     wait /dev/block/platform/soc.0/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc.0/${ro.boot.bootdevice} /dev/block/bootdevice
 
@@ -387,6 +401,9 @@ on fs
     start hwservicemanager
 
 on late-fs
+#temporary log
+    write /data/stage_latefs_start.txt "latefs_start"
+
     # Start services for bootanim
     start surfaceflinger
     start bootanim
@@ -400,9 +417,14 @@ on late-fs
     # Mount RW partitions which need run fsck
     mount_all /vendor/etc/fstab.qcom --late
 
+#temporary log
+    write /data/stage_latefs_end.txt "latefs_end"
 
 # msm specific files that need to be created on /data
 on post-fs-data
+    #temporary log
+    write /data/stage_postfsdata.txt "reached_postfsdata"
+
     mkdir /tombstones/modem 0771 system system
     mkdir /tombstones/lpass 0771 system system
     mkdir /tombstones/wcnss 0771 system system
@@ -511,6 +533,10 @@ on post-fs-data
 
     setprop vold.post_fs_data_done 1
 
+    #temporary logs
+    write /data/init_marker.txt "post_fs_data_ran"
+    write /data/stage_m1.txt "1"
+
     #Create a folder for SRS to be able to create a usercfg file
     mkdir /data/data/media 0770 media media
 
@@ -538,6 +564,9 @@ on post-fs-data
     mkdir /data/misc/qti-logkit/socket-privileged/ 2770 system system
     mkdir /data/misc/qti-logkit/socket-public/ 2750 system diag
     mkdir /data/misc/qti-logkit/logdata/ 2750 system shell
+
+#temporary log
+    write /data/stage_m2.txt "2"
 
     # Mark the copy complete flag to not completed
     write /data/misc/radio/copy_complete 0
@@ -579,8 +608,15 @@ on post-fs-data
     chmod 0660 /sys/class/sec/sec_key/hall_irq_ctrl
     chmod 0660 /sys/devices/virtual/misc/multipdp/waketime
 
+#temporary log
+    write /data/stage_m3.txt "3"
+    start dmesg_writer
+
     # link  the telephony database
     start vendor.link_ril_db
+
+#temporary log
+    write /data/stage_m4.txt "4"
 
 #start camera server as daemon
 service vendor.qcamerasvr /vendor/bin/mm-qcamera-daemon
@@ -592,6 +628,13 @@ service vendor.qseecomd /vendor/bin/qseecomd
    class core
    user root
    group root
+
+#temporary log
+service dmesg_writer /system/bin/sh -c '/system/bin/dmesg -w > /data/dmesg_live.txt 2>&1'
+    class core
+    user root
+    oneshot
+    disabled
 
 service perfd /system/bin/perfd
    class main
@@ -868,3 +911,33 @@ on property:sys.boot_completed=1
 
 on property:apexd.status=ready
     mount none /system/etc/swcodec/ld.config.txt /apex/com.android.media.swcodec/etc/ld.config.txt bind
+
+
+#temporary log
+on property:init.svc.zygote=running
+    write /data/stage_zygote_running.txt "zygote_running"
+
+on property:init.svc.zygote=stopped
+    write /data/stage_zygote_stopped.txt "zygote_stopped"
+
+on property:init.svc.surfaceflinger=running
+    write /data/stage_sf_running.txt "sf_running"
+
+on property:init.svc.bootanim=running
+    write /data/stage_bootanim_running.txt "bootanim_running"
+
+on property:sys.boot_completed=1
+    write /data/stage_boot_completed.txt "boot_completed"
+
+on zygote-start
+    write /data/stage_zygote_start.txt "zygote_start"
+
+on load_persist_props_action
+    write /data/stage_load_persist.txt "load_persist"
+
+on firmware_mounts_complete
+    write /data/stage_fw_mounts.txt "fw_mounts_complete"
+
+on load_bpf_programs
+    write /data/stage_bpf.txt "bpf_reached"
+   #until here

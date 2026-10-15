@@ -1,263 +1,395 @@
-# Samsung Package Version J510FNXXU2BQJ8_J510FNOXY2BQJ8 (unless otherwise specified and/or tagged)
-
 # ADSP
-bin/adsprpcd
-vendor/lib/libadsprpc.so
+-bin/adsprpcd
+-vendor/lib/libadsprpc.so
+-vendor/lib/libfastcvopt.so
+-vendor/lib/libmdsprpc.so
+
+# Alarm
+-vendor/lib/libalarmservice_jni.so
 
 # Audio
-vendor/lib/libacdb-fts.so
-vendor/lib/libacdbloader.so
-vendor/lib/libacdbmapper.so
-vendor/lib/libacdbrtac.so
-vendor/lib/libadiertac.so
-vendor/lib/libaudcal.so
+-vendor/bin/audioflacapp
+-vendor/lib/libacdb-fts.so
+-vendor/lib/libacdbloader.so
+-vendor/lib/libacdbmapper.so
+-vendor/lib/libacdbrtac.so
+-vendor/lib/libadiertac.so
+-vendor/lib/libaudcal.so
 -vendor/lib/libaudioalsa.so
-vendor/lib/liblistensoundmodel2.so
--vendor/lib/libqct_resampler.so
-vendor/lib/soundfx/libqcbassboost.so
-vendor/lib/soundfx/libqcreverb.so
-vendor/lib/soundfx/libqcvirt.so
-
-# AptX - (Moto griffin - NCLS25.86-11-4-6-5)
-vendor/lib/libaptX_encoder.so|b03772672144d4b750a5672c2922aded93bb0512
-vendor/lib/libaptXHD_encoder.so|b65cd3b72ae3e6a57901fd5b5383bfa1a88c5737
-
-# Bluetooth - ANT+ - H3113_Customized DE_1312-2606_50.1.A.4.102_R4A
--lib/com.qualcomm.qti.ant@1.0.so|eef326d23bc65dbdd75134b7302c1989e770e3c6
-vendor/lib/com.qualcomm.qti.ant@1.0_vendor.so|62f59ebce4dd877035de2886b0bc769fbe3f5f44
+-vendor/lib/libaudiohookclient.so
+-vendor/lib/soundfx/libqcbassboost.so
+-vendor/lib/soundfx/libqcreverb.so
+-vendor/lib/soundfx/libqcvirt.so
 
 # Bluetooth
-vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so|dfe077d09d2c89e80429d68c70e6bb80286afb1e
-vendor/lib/com.qualcomm.qti.bluetooth_audio@1.0_vendor.so|c31edee39b8c25fe0fba7efd36267ffded5785c6
--vendor/lib/libbtnv.so|9b6845a4206e1423b9d476fd6e290930ec6d0d4a
+-vendor/lib/libbtnv.so
+
+# Bluetooth-AptX
+-lib/libbt-aptX-ARM-4.2.2.so
+-lib/libbt-codec_aptx.so
+
+# CNE
+-vendor/lib/libcneapiclient.so
+-vendor/lib/libwms.so
+-vendor/lib/libxml.so
 
 # Camera
-bin/mm-qcamera-daemon
-cameradata/datapattern_420sp.yuv
-cameradata/datapattern_front_420sp.yuv
-etc/firmware/cpp_firmware_v1_1_1.fw
-etc/firmware/cpp_firmware_v1_1_6.fw
-etc/firmware/cpp_firmware_v1_2_0.fw
-etc/firmware/cpp_firmware_v1_4_0.fw
-lib/libexifa.so
-lib/libjpega.so
-lib/libmmcamera_interface.so
-lib/libmmjpeg_interface.so
-lib/libqomx_core.so
-vendor/lib/libjpegdhw.so
-vendor/lib/libjpegehw.so
+-vendor/lib/libjpegdhw.so
+-vendor/lib/libjpegehw.so
+-vendor/lib/libmmjpeg.so
+-vendor/lib/libmmqjpeg_codec.so
+-vendor/lib/libqomx_jpegdec.so
+-vendor/lib/libqomx_jpegenc.so
 
-# Camera - wf-crackling-7.1-TOS093F-a29b96e3d6
-vendor/lib/libmmcamera_faceproc.so|8e6a95d0dd0d282f96cc905c11c1a738
+# Camera-actuators
+-vendor/lib/libactuator_zc533_camcorder.so
+-vendor/lib/libactuator_zc533_camera.so
+
+# Camera-chromatix
+-vendor/lib/libchromatix_s5k3l2xx_vt.so
+-vendor/lib/libchromatix_s5k3l2xx_vt_hd.so
+-vendor/lib/libchromatix_s5k5e3yx_wide_f1_9_common.so
+-vendor/lib/libchromatix_s5k5e3yx_wide_f1_9_preview.so
+-vendor/lib/libchromatix_s5k5e3yx_wide_f1_9_snapshot.so
+-vendor/lib/libchromatix_s5k5e3yx_wide_f1_9_video.so
+-vendor/lib/libchromatix_s5k5e3yx_wide_f1_9_vt.so
+-vendor/lib/libchromatix_s5k5e3yx_wide_f1_9_vt_30fps.so
+-vendor/lib/libchromatix_s5k5e3yx_wide_f1_9_vt_hd.so
+-vendor/lib/libchromatix_s5k5e3yx_wide_f1_9_zslshot.so
+-vendor/lib/libchromatix_sr552_common.so
+-vendor/lib/libchromatix_sr552_default_video.so
+-vendor/lib/libchromatix_sr552_liveshot.so
+-vendor/lib/libchromatix_sr552_preview.so
+-vendor/lib/libchromatix_sr552_snapshot.so
+-vendor/lib/libchromatix_sr552_vt.so
+-vendor/lib/libchromatix_sr552_vt_15fps.so
+-vendor/lib/libchromatix_sr552_vt_30fps.so
+-vendor/lib/libchromatix_sr552_zslshot.so
+
+# Camera-sensors
+-vendor/lib/libmmcamera2_c2d_module.so
+-vendor/lib/libmmcamera2_cpp_module.so
+-vendor/lib/libmmcamera2_frame_algorithm.so
+-vendor/lib/libmmcamera2_iface_modules.so
+-vendor/lib/libmmcamera2_imglib_modules.so
+-vendor/lib/libmmcamera2_is.so
+-vendor/lib/libmmcamera2_isp_modules.so
+-vendor/lib/libmmcamera2_pproc_modules.so
+-vendor/lib/libmmcamera2_q3a_core.so
+-vendor/lib/libmmcamera2_sensor_modules.so
+-vendor/lib/libmmcamera2_stats_modules.so
+-vendor/lib/libmmcamera2_vpe_module.so
+-vendor/lib/libmmcamera2_wnr_module.so
+-vendor/lib/libmmcamera_faceproc.so
+-vendor/lib/libmmcamera_hdr_gb_lib.so
+-vendor/lib/libmmcamera_hdr_lib.so
+-vendor/lib/libmmcamera_image_stab.so
+-vendor/lib/libmmcamera_imglib.so
+-vendor/lib/libmmcamera_m24128s_eeprom.so
+-vendor/lib/libmmcamera_pdaf.so
+-vendor/lib/libmmcamera_pdafcamif.so
+-vendor/lib/libmmcamera_s5k3l2xx.so
+-vendor/lib/libmmcamera_s5k5e3yx.so
+-vendor/lib/libmmcamera_silicon_sr552_eeprom.so
+-vendor/lib/libmmcamera_sr552.so
+-vendor/lib/libmmcamera_tintless_algo.so
+-vendor/lib/libmmcamera_tintless_bg_pca_algo.so
+-vendor/lib/libmmcamera_zc533_eeprom.so
+
+# DPM
+-bin/dpmd
+etc/dpm/dpm.conf
+etc/permissions/com.qti.dpmframework.xml
+etc/permissions/dpmapi.xml
+-vendor/lib/libdpmctmgr.so
+-vendor/lib/libdpmfdmgr.so
+-vendor/lib/libdpmframework.so
+-vendor/lib/libdpmnsrm.so
+-vendor/lib/libdpmtcm.so
 
 # DRM
-bin/qcom-system-daemon
-lib/libdrmdecrypt.so
-lib/libhdcp2.so
-vendor/lib/libmmQSM.so
-vendor/lib/libmmrtpdecoder.so
-vendor/lib/librpmb.so
-vendor/lib/libssd.so
-vendor/lib/liboemcrypto.so
-vendor/lib/drm/libdrmprplugin.so
-vendor/lib/libdrmfs.so
-vendor/lib/libdrmtime.so
-vendor/lib/libprdrmdecrypt.so
-vendor/lib/libtzdrmgenprov.so
-vendor/lib/libtzplayready.so
-vendor/lib/mediadrm/libprmediadrmdecrypt.so
-vendor/lib/mediadrm/libprmediadrmplugin.so
+-vendor/lib/libdrmfs.so
+-vendor/lib/libdrmtime.so
+-vendor/lib/liboemcrypto.so
+-vendor/lib/libQSEEComAPI.so
+-vendor/lib/librpmb.so
+-vendor/lib/libsecureui.so
+-vendor/lib/libSecureUILib.so
+-vendor/lib/libsecureui_svcsock.so
+-vendor/lib/libssd.so
+-vendor/lib/libStDrvInt.so
+-vendor/lib/libtzdrmgenprov.so
+-vendor/lib/libtzplayready.so
+
+# DRM-HDCP
+-vendor/lib/libmm-hdcpmgr.so
+
+# DRM-Widevine
+-vendor/lib/mediadrm/libdrmclearkeyplugin.so
+-vendor/lib/mediadrm/libprmediadrmdecrypt.so
+-vendor/lib/mediadrm/libprmediadrmplugin.so
+-vendor/lib/mediadrm/libwvdrmengine.so
+
+# Display-Hardware
+vendor/lib/hw/hwcomposer.msm8916.so
+vendor/lib/hw/gralloc.msm8916.so
+vendor/lib/hw/memtrack.msm8916.so
+vendor/lib/hw/android.hardware.memtrack@1.0-impl.so
+vendor/bin/hw/android.hardware.memtrack@1.0-service
+vendor/etc/init/android.hardware.memtrack@1.0-service.rc
 
 # FM
-bin/fmconfig
-bin/fm_qsoc_patches
--lib/vendor.qti.hardware.fm@1.0.so
-vendor/lib/hw/vendor.qti.hardware.fm@1.0-impl.so
-vendor/lib/vendor.qti.hardware.fm@1.0_vendor.so
+-bin/fm_qsoc_patches
 
-# GPS - From Crackling
-bin/loc_launcher
--lib/libloc_api_v02.so|03860b5a4e72edd96c9acce3886b6d23
--lib/libloc_ds_api.so|31c3c73f4e449eded83f32eabc561c29
-vendor/lib/hw/flp.default.so|48b1901aac6ce882c415dcbbffc36432
-vendor/lib/libflp.so|8ecc18a88b768e65ade0c2f900aa3699
-vendor/lib/libgeofence.so|862cfcd014939ba68c2418488c00a724
-vendor/lib/liblbs_core.so|be81bdae864452bc38544db8184303c6
+# Fido
+-vendor/bin/fidodaemon
 
-# Graphics - wf-crackling-7.1-TOS111B
--lib/libskia.so
-vendor/lib/egl/eglsubAndroid.so|21442267a5e128873442ad9d38475e07
-vendor/lib/egl/eglSubDriverAndroid.so|1e34bc15a3bbcc3eb69a9f1fd525cb0b
-vendor/lib/egl/libEGL_adreno.so|cce3189ca361b239d53db58060893eab
-vendor/lib/egl/libESXEGL_adreno.so|ece400a0d1f05d3e5f0fe3f704e6898d
-vendor/lib/egl/libESXGLESv1_CM_adreno.so|6cd4b8adf65f35ae86e33b531da6068d
-vendor/lib/egl/libESXGLESv2_adreno.so|9a89a84193b17680c1c4a66591d76a43
-vendor/lib/egl/libGLESv1_CM_adreno.so|0b3093145eafb04523844940a4a36af9
-vendor/lib/egl/libGLESv2_adreno.so|bd12ff8d2017689040b80206bfac0b9a
-vendor/lib/egl/libq3dtools_adreno.so|493cb66c4ff6723af6577e83803957b3
-vendor/lib/egl/libQTapGLES.so|374f04a7a7c65d7676e781f0552cd1ca
-vendor/lib/egl/libRBEGL_adreno.so|f2fc963450474859aa7c7ccf6fac92b6
-vendor/lib/egl/libRBGLESv1_CM_adreno.so|5719e42981a1acc1df1a8878312bdca5
-vendor/lib/egl/libRBGLESv2_adreno.so|4d831f9d61222398f09eb15d4f4e7395
-vendor/lib/libadreno_utils.so|b74a626858dd1b3411e8199694bd5da8
-vendor/lib/libbccQTI.so
-vendor/lib/libC2D2.so|9ce02ff41421ec64d26b571c479fe6ca
-vendor/lib/libc2d30-a3xx.so|91c8e82b10afda25a727ffc94dad5bc5
-vendor/lib/libc2d30-a4xx.so|5fb624bd78b3ac8bacd2a9f1226db103
-vendor/lib/libCB.so|ef749cfbfe44dabe1c42fef3980f4407bad5c531
-vendor/lib/libgsl.so|158be0351abcf84b939a1c8a9838eed526ccc9e2
-vendor/lib/libllvm-glnext.so|df95f2de1e3468b8caf8ecb6839a6477
-vendor/lib/libllvm-qcom.so|8c40927b9b56047447c42d0a23081ef1
-vendor/lib/libOpenCL.so|e1f8c3fdb58fa9fbb1465d909e9ab7ba31176bd6
-vendor/lib/librs_adreno.so|40dbf893c0fd2ad8583d9937e9c92d3f
-vendor/lib/librs_adreno_sha1.so|4f695154805ab290651af850fad24d81
-vendor/lib/libRSDriver_adreno.so|bd572f3fc34e9dd747753f14a73fb133
-vendor/lib/libsc-a2xx.so
-vendor/lib/libsc-a3xx.so|42193ceddf52b1c6e5914d8c20c9f4ab
-vendor/lib/libscale.so|811e35d84497eeafd66952fba530c8b8
-
-# Graphics Firmware
+# Firmware
+etc/firmware/a225p5_pm4.fw
+etc/firmware/a225_pfp.fw
+etc/firmware/a225_pm4.fw
 etc/firmware/a300_pfp.fw
 etc/firmware/a300_pm4.fw
+etc/firmware/a330_pfp.fw
+etc/firmware/a330_pm4.fw
 etc/firmware/a420_pfp.fw
 etc/firmware/a420_pm4.fw
 etc/firmware/ice40.bin
 etc/firmware/leia_pfp_470.fw
 etc/firmware/leia_pm4_470.fw
-
-# Media
-etc/somxreg.conf
-lib/libOmxVdecHevc.so
-lib/libplayready_v2.5.so
-lib/libsomx263dsw.so
-lib/libsomx264dsw.so
-lib/libsomxaacd.so
-lib/libsomxaace.so
-lib/libsomxadpcmd.so
-lib/libsomxamrd.so
-lib/libsomxcmn.so
-lib/libsomxcore.so
-lib/libsomxflacd.so
-lib/libsomxhevcdsw.so
-lib/libsomxmp3d.so
-lib/libsomxmp4vdsw.so
-lib/libsomxnaace.so
-lib/libsomxvp8d.so
-vendor/lib/libhwdaphal.so
-vendor/lib/libExtendedExtractor.so
-vendor/lib/libFlacSwDec.so
--vendor/lib/libHevcSwDecoder.so
-vendor/lib/libI420colorconvert.so
-vendor/lib/libmm-abl-oem.so
-vendor/lib/libmm-color-convertor.so
-vendor/lib/libmm-disp-apis.so
-vendor/lib/libmm-hdcpmgr.so
-vendor/lib/libmm-qdcm.so
-vendor/lib/libOmxAacDec.so
-vendor/lib/libOmxEvrcDec.so
-vendor/lib/libOmxQcelp13Dec.so
-vendor/lib/libqomx_jpegdec.so
-vendor/lib/libsd_sdk_display.so
-vendor/media/LMspeed_508.emd
-vendor/media/PFFprec_600.emd
-
-# Hex-Edited for old libstagefright_foundation.so
-vendor/lib/libmmparser.so|735561f9e7c028754346986668cc48f92480e556
-
-# Miscellaneous
-bin/ssr_diag
-bin/ssr_setup
-bin/wdsdaemon
-bin/subsystem_ramdump
-lib/libedmnativehelper.so
-vendor/lib/libfastcvopt.so
-vendor/lib/libscve_mv.so
-vendor/lib/libscve.so
-
-# Perf
-vendor/bin/perfd:bin/perfd
-vendor/lib/libqti-at.so
-vendor/lib/libqti-perfd-client.so
-
-# Post-processing
-vendor/lib/libmm-als.so
-vendor/lib/libmm-abl.so
-vendor/lib/libdisp-aba.so
+etc/firmware/wlan/prima/grippower.info
+etc/firmware/wlan/prima/WCNSS_cfg.dat
+etc/firmware/wlan/prima/WCNSS_qcom_cfg.ini
+etc/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin
 
 # GPS
-# Hex-Edited, needs old libcutils.so
-vendor/lib/libizat_core.so|44bcda068931da7bcbc729e3c1a132e97db76546
+etc/permissions/com.qti.location.sdk.xml
+etc/permissions/com.qualcomm.location.xml
+etc/permissions/izat.xt.srv.xml
+-framework/com.qti.location.sdk.jar
+-framework/izat.xt.srv.jar
+-vendor/lib/libdataitems.so
+-vendor/lib/libflp.so
+-vendor/lib/libgdtap.so
+-vendor/lib/libgeofence.so
+-vendor/lib/libizat_core.so
+-vendor/lib/liblbs_core.so
+-vendor/lib/liblocationservice.so
+-vendor/lib/liblocationservice_glue.so
+-vendor/lib/libloc_ext.so
+-vendor/lib/liblowi_client.so
+-vendor/lib/libquipc_os_api.so
+-vendor/lib/libulp2.so
+-vendor/lib/libxtadapter.so
+-vendor/lib/libxtwifi_ulp_adaptor.so
+
+# GPS-Hardware
+
+# Gatekeeper
+-vendor/lib/hw/gatekeeper.msm8916.so
+
+# Graphics
+-vendor/lib/egl/eglsubAndroid.so
+-vendor/lib/egl/eglSubDriverAndroid.so
+-vendor/lib/egl/libEGL_adreno.so
+-vendor/lib/egl/libESXEGL_adreno.so
+-vendor/lib/egl/libESXGLESv1_CM_adreno.so
+-vendor/lib/egl/libESXGLESv2_adreno.so
+-vendor/lib/egl/libGLESv1_CM_adreno.so
+-vendor/lib/egl/libGLESv2_adreno.so
+-vendor/lib/egl/libq3dtools_adreno.so
+-vendor/lib/egl/libQTapGLES.so
+-vendor/lib/egl/libRBEGL_adreno.so
+-vendor/lib/egl/libRBGLESv1_CM_adreno.so
+-vendor/lib/egl/libRBGLESv2_adreno.so
+-vendor/lib/libadreno_utils.so
+-vendor/lib/libbccQTI.so
+-vendor/lib/libC2D2.so
+-vendor/lib/libc2d30-a3xx.so
+-vendor/lib/libc2d30-a4xx.so
+-vendor/lib/libCB.so
+-vendor/lib/libgsl.so
+-vendor/lib/libllvm-glnext.so
+-vendor/lib/libllvm-qcom.so
+-vendor/lib/libOpenCL.so
+-vendor/lib/libRSDriver_adreno.so
+-vendor/lib/librs_adreno.so
+-vendor/lib/librs_adreno_sha1.so
+
+# Listen
+-vendor/lib/liblistensoundmodel2.so
+
+# Media
+-vendor/lib/libFlacSwDec.so
+-vendor/lib/libI420colorconvert.so
+-vendor/lib/libmm-color-convertor.so
+-vendor/lib/libmmosal.so
+-vendor/lib/libmmparser_lite.so
+-vendor/lib/libmmrtpdecoder.so
+-vendor/lib/libOmxAacDec.so
+-vendor/lib/libOmxEvrcDec.so
+-vendor/lib/libOmxQcelp13Dec.so
+
+# Media-Hardware
+
+# Perf
+-vendor/lib/libqti-perfd-client.so
+-vendor/lib/libqti_performance.so
+
+# Peripheral
+-vendor/lib/libperipheral_client.so
+
+# Postprocessing
+
+# QMI
+etc/permissions/qti_permissions.xml
+-vendor/lib/libdiag.so
+-vendor/lib/libdsutils.so
+-vendor/lib/libidl.so
+-vendor/lib/libqcci_legacy.so
+-vendor/lib/libqdi.so
+-vendor/lib/libqmi.so
+-vendor/lib/libqmiservices.so
+-vendor/lib/libqmi_cci.so
+-vendor/lib/libqmi_client_helper.so
+-vendor/lib/libqmi_client_qmux.so
+-vendor/lib/libqmi_common_so.so
+-vendor/lib/libqmi_csi.so
+-vendor/lib/libqmi_encdec.so
 
 # Radio
-bin/diag_mdlog:vendor/bin/diag_mdlog
-bin/diag_uart_log:vendor/bin/diag_uart_log
-bin/netmgrd:vendor/bin/netmgrd
-bin/ftm_ptt:vendor/bin/ftm_ptt
-bin/ptt_socket_app:vendor/bin/ptt_socket_app
-bin/port-bridge:vendor/bin/port-bridge
-bin/qmuxd:vendor/bin/qmuxd
-bin/rmt_storage:vendor/bin/rmt_storage
-bin/radish:vendor/bin/radish
-bin/perfd:vendor/bin/perfd
-bin/wlandutservice:vendor/bin/wlandutservice
-lib/libwcnftms.so:vendor/lib/libwcnftms.so
-etc/plmn_delta.bin
-etc/plmn_se13.bin
-etc/srm.bin
-lib/libatparser.so:vendor/lib/libatparser.so
-lib/libcordon.so:vendor/lib/libcordon.so
-lib/libfactoryutil.so:vendor/lib/libfactoryutil.so
-lib/libomission_avoidance.so:vendor/lib/libomission_avoidance.so
-vendor/lib/libconfigdb.so
-vendor/lib/libmdmdetect.so
-vendor/lib/libnetmgr.so
-vendor/lib/libperipheral_client.so
-vendor/lib/libsubsystem_control.so
-vendor/lib/libSubSystemShutdown.so
-vendor/lib/libxml.so
-vendor/lib/libqti-perfd-client.so
-vendor/lib/libqti-at.so
+-vendor/lib/libconfigdb.so
+-vendor/lib/libdsi_netctrl.so
+-vendor/lib/liblqe.so
+-vendor/lib/libmdmdetect.so
+-vendor/lib/libnetmgr.so
+-vendor/lib/libqcmaputils.so
+-vendor/lib/libril-qc-radioconfig.so
+-vendor/lib/libril-qcril-hook-oem.so
+-vendor/lib/libsystem_health_mon.so
 
-# RIL
-lib/libaudio-ril.so
-lib/libsecril-client.so
-vendor/lib/libril-qcril-hook-oem.so
+# Radio-IMS
+-vendor/app/imssettings/imssettings.apk
+-vendor/lib/lib-dplmedia.so
+-vendor/lib/lib-ims-rcscmjni.so
+-vendor/lib/lib-imscamera.so
+-vendor/lib/lib-imsdpl.so
+-vendor/lib/lib-imsqimf.so
+-vendor/lib/lib-imsrcs.so
+-vendor/lib/lib-imsrcscm.so
+-vendor/lib/lib-imsrcscmclient.so
+-vendor/lib/lib-imsrcscmservice.so
+-vendor/lib/lib-imss.so
+-vendor/lib/lib-imsSDP.so
+-vendor/lib/lib-imsvt.so
+-vendor/lib/lib-imsxml.so
+-vendor/lib/lib-rtpcommon.so
+-vendor/lib/lib-rtpcore.so
+-vendor/lib/lib-rtpdaemoninterface.so
+-vendor/lib/lib-rtpsl.so
+-vendor/lib/libimscamera_jni.so
 
-# Samsung libs
-lib/libsecnativefeature.so
-lib/libseckeyprov.so
+# SCVE
+-vendor/lib/libscve.so
+-vendor/lib/libscve_mv.so
 
-# Security
-bin/irsc_util
-lib/libgdmcprov.so
+# SSR
+-vendor/lib/libSubSystemShutdown.so
+-vendor/lib/libsubsystem_control.so
 
-# STLport
-vendor/lib/libstlport.so|76fbc529632aae39370a7f28a1d839cd
+# Samsung
+-vendor/lib/libSamsungPkcs11Wrapper.so
+
+# Sensors
 
 # Thermal
-vendor/bin/thermal-engine
-vendor/lib/libthermalclient.so
-vendor/lib/libthermalioctl.so
+-vendor/bin/thermal-engine
+-vendor/lib/libthermalclient.so
+-vendor/lib/libthermalioctl.so
 
-# Time services
--app/TimeService/TimeService.apk
-bin/time_daemon
-vendor/lib/libTimeService.so
+# Time
 -vendor/lib/libtime_genoff.so
 
-# Widevine - bullhead
-vendor/lib/drm/libdrmwvmplugin.so|6cfb61cd247076409a3a4e3f6ddecf24
-vendor/lib/libwvdrm_L1.so|a19e8a30943ed66d51f58504673e72c4
-lib/libstagefright_foundation.so:lib/libstagefright_foundation-old.so
-#Hex-Edited for old libstagefright_foundation.so
-vendor/lib/libwvm.so|a1717e49380c936bb409962a3b20942156bab4c1
-vendor/lib/libWVStreamControlAPI_L1.so|74e4a4ba035ed5da9b81cc2cc3929151
-vendor/lib/libwvhidl.so |0881cb4ca98d38f4d033a0b4dd971e74e067942c
-vendor/lib/mediadrm/libwvdrmengine.so |102f6287cb9949be9999f94f803b4113e4030a34
+# WiFi
 
-# DRM services - from Channel QPY30.52-2
-vendor/bin/hw/android.hardware.drm@1.2-service.widevine |2491689eba91885a5e61f6c83f35f0c4c64f52d8
-vendor/etc/init/android.hardware.drm@1.2-service.widevine.rc |e3cb732c0bd519988100675edf385d947abf5f6c
-
-
-
+# Misc
+-vendor/bin/chamomile_provision
+-vendor/bin/perfd
+-vendor/bin/sampleauthdaemon
+vendor/etc/RIDL/qdss.cfg
+-vendor/lib/hw/flp.default.so
+-vendor/lib/lib-rcsimssjni.so
+-vendor/lib/lib-rcsjni.so
+-vendor/lib/lib-sec-disp.so
+-vendor/lib/libandroid_ssrm.so
+-vendor/lib/libapa_jni.so
+-vendor/lib/libasn1cper.so
+-vendor/lib/libasn1crt.so
+-vendor/lib/libasn1crtx.so
+-vendor/lib/libavenhancements.so
+-vendor/lib/libChamomilePA.so
+-vendor/lib/libcordon.so
+-vendor/lib/libCreateSceneMap.so
+-vendor/lib/libexifa.so
+-vendor/lib/libExtendedExtractor.so
+-vendor/lib/libHevcSwDecoder.so
+-vendor/lib/libHpr_LocFace_mvfd_v1.0.so
+-vendor/lib/libHpr_LocLandmark_sdm_v1.0.so
+-vendor/lib/libjack.so
+-vendor/lib/libjpega.so
+-vendor/lib/libknox_remotedesktopclient.so
+-vendor/lib/libMcClient.so
+-vendor/lib/libMcRegistry.so
+-vendor/lib/libmm-als.so
+-vendor/lib/libmm-disp-apis.so
+-vendor/lib/libmm-qdcm.so
+-vendor/lib/libmmipl.so
+-vendor/lib/libmmparser.so
+-vendor/lib/libmmQSM.so
+-vendor/lib/libMP4Converter.so
+-vendor/lib/libnative_audio_latency_jni.so
+-vendor/lib/liboemcamera.so
+-vendor/lib/libOpenCv.so
+-vendor/lib/libopensslsmime.so
+-vendor/lib/libPhotoEnhance.so
+-vendor/lib/libprdrmdecrypt.so
+-vendor/lib/libqct_resampler.so
+-vendor/lib/libQjpeg.so
+-vendor/lib/libqti-at.so
+-vendor/lib/libquram.so
+-vendor/lib/libquramagifencoder.so
+-vendor/lib/libremotedesktop_client.so
+-vendor/lib/libsaiv.so
+-vendor/lib/libsaiv_HprFace_FD_api.so
+-vendor/lib/libsaiv_HprFace_FD_jni.so
+-vendor/lib/libsaiv_HprFace_LD_api.so
+-vendor/lib/libsaiv_HprFace_LD_jni.so
+-vendor/lib/libsaiv_HprFace_utils_api.so
+-vendor/lib/libsaiv_HprFace_utils_jni.so
+-vendor/lib/libsaiv_vision.so
+-vendor/lib/libsc-a2xx.so
+-vendor/lib/libsc-a3xx.so
+-vendor/lib/libscale.so
+-vendor/lib/libSDKRecognitionText.so
+-vendor/lib/libsd_sdk_display.so
+-vendor/lib/libsechelper_engine.so
+-vendor/lib/libsecimaging.so
+-vendor/lib/libsecjpeginterface.so
+-vendor/lib/libSecMMCodec.so
+-vendor/lib/libsecpkcs11_engine.so
+-vendor/lib/libSecureSampleAuthClient.so
+-vendor/lib/libsecureuisvc_jni.so
+-vendor/lib/libsecure_storage.so
+-vendor/lib/libsecure_storage_jni.so
+-vendor/lib/libSEF.so
+-vendor/lib/libsemcamera_jni.so
+-vendor/lib/libsmart_cropping.so
+-vendor/lib/libsmemlog.so
+-vendor/lib/libsomp.so
+-vendor/lib/libsurfaceutil.so
+-vendor/lib/libTimeService.so
+-vendor/lib/libtlc_comm.so
+-vendor/lib/libtlc_tz_ccm.so
+-vendor/lib/libvcel.so
+-vendor/lib/libvoice-svc.so
+-vendor/lib/libxt_native.so

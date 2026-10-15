@@ -8,6 +8,10 @@
 
 set -e
 
+export DEVICE=msm8916-common
+export DEVICE_COMMON=msm8916-common
+export VENDOR=samsung
+
 # Load extract_utils and do some sanity checks
 MY_DIR="${BASH_SOURCE%/*}"
 if [[ ! -d "${MY_DIR}" ]]; then MY_DIR="${PWD}"; fi

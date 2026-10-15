@@ -134,10 +134,10 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.3-service-lazy.clearkey
     
 # Protobuf
-PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v28/arm/arch-arm-armv7-a-neon/shared/vndk-core/libprotobuf-cpp-lite.so:$(TARGET_COPY_OUT_VENDOR)/lib/libprotobuf-cpp-lite-v28.so \
-    prebuilts/vndk/v28/arm/arch-arm-armv7-a-neon/shared/vndk-core/libprotobuf-cpp-full.so:$(TARGET_COPY_OUT_VENDOR)/lib/libprotobuf-cpp-full-v28.so
-
+#PRODUCT_COPY_FILES += \
+#    prebuilts/vndk/v28/arm/arch-arm-armv7-a-neon/shared/vndk-core/libprotobuf-cpp-lite.so:$(TARGET_COPY_OUT_VENDOR)/lib/libprotobuf-cpp-lite-v28.so \
+#    prebuilts/vndk/v28/arm/arch-arm-armv7-a-neon/shared/vndk-core/libprotobuf-cpp-full.so:$(TARGET_COPY_OUT_VENDOR)/lib/libprotobuf-cpp-full-v28.so
+PRODUCT_EXTRA_VNDK_VERSIONS += 28
 
 # Encryption
 PRODUCT_PACKAGES += \
@@ -148,9 +148,9 @@ PRODUCT_PACKAGES += \
     vendor.lineage.fastcharge@1.0-service.usb
 
 # FM
-PRODUCT_PACKAGES += \
-    qcom.fmradio \
-    FM2
+#PRODUCT_PACKAGES += \
+#    qcom.fmradio \
+#    FM2
 
 # For config.fs
 PRODUCT_PACKAGES += \
@@ -415,3 +415,28 @@ PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/config/boot-im
 
 # Speed profile services and wifi-service to reduce RAM and storage.
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
+
+#Use older OpenGL ES to fix SurfaceFlinger crash
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.renderengine.backend=gles \
+    debug.egl.recordable.rgba8888=true \
+    ro.hardware.egl=adreno \
+    persist.graphics.egl=adreno
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/ueventd.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
+    $(LOCAL_PATH)/rootdir/etc/ueventd.qcom.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.crypto.state=unsupported \
+    ro.crypto.type=none
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init/bpfloader.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/bpfloader.rc \
+    $(LOCAL_PATH)/configs/cgroups.json:$(TARGET_COPY_OUT_SYSTEM)/etc/cgroups.json
+
+#temporary get logs
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.logd.logpersistd=logcatd \
+    persist.logd.logpersistd.buffer=all \
+    persist.logd.logpersistd.rotate_count=10 \
+    persist.logd.logpersistd.size=64

@@ -1,0 +1,4 @@
+# BPF is not supported on the 3.10 msm8916 kernel.
+# Replace AOSP's bpfloader.rc to prevent init from blocking at load_bpf_programs.
+on load_bpf_programs
+    write /data/stage_bpf_aosp.txt "bpf_aosp_reached"
