@@ -77,6 +77,8 @@ TARGET_BOOTLOADER_BOARD_NAME := MSM8916
 # Camera
 BOARD_GLOBAL_CFLAGS += -DMETADATA_CAMERA_SOURCE
 TARGET_HAS_LEGACY_CAMERA_HAL1 := true
+TARGET_NEEDS_LEGACY_CAMERA_HAL1_DYN_NATIVE_HANDLE := true
+TARGET_USES_NON_TREBLE_CAMERA := true
 TARGET_PROVIDES_CAMERA_HAL := true
 TARGET_USE_VENDOR_CAMERA_EXT := true
 TARGET_USES_QTI_CAMERA_DEVICE := true
@@ -88,7 +90,7 @@ MAX_VIRTUAL_DISPLAY_DIMENSION := 2048
 TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS := 0x02000000U
 TARGET_CONTINUOUS_SPLASH_ENABLED := true
 TARGET_HAVE_NEW_GRALLOC := true
-TARGET_USES_GRALLOC1 := true
+#TARGET_USES_GRALLOC1 := true
 SF_START_GRAPHICS_ALLOCATOR_SERVICE := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 TARGET_USE_COMPAT_GRALLOC_PERFORM := true
@@ -100,7 +102,7 @@ TARGET_HW_DISK_ENCRYPTION := true
 TARGET_KEYMASTER_WAIT_FOR_QSEE := true
 
 # Filesystems
-TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
+TARGET_FS_CONFIG_GEN += $(COMMON_PATH)/config.fs
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE   := ext4
 BOARD_SYSTEMIMAGE_PARTITION_TYPE    := ext4
 TARGET_USERIMAGES_USE_EXT4 := true
@@ -128,7 +130,7 @@ BOARD_KERNEL_CMDLINE += \
 	msm_rtb.filter=0x3F \
 	ehci-hcd.park=3 \
 	androidboot.bootdevice=7824900.sdhci \
-	androidboot.selinux=permissive 
+	androidboot.selinux=enforcing
 	
 BOARD_CUSTOM_BOOTIMG := true
 BOARD_CUSTOM_BOOTIMG_MK := hardware/samsung/mkbootimg.mk
@@ -207,14 +209,14 @@ include device/qcom/sepolicy-legacy/sepolicy.mk
 
 # Shims
 TARGET_LD_SHIM_LIBS := \
-    /system/lib/libmmjpeg_interface.so|libboringssl-compat.so \
+    /vendor/lib/libmmjpeg_interface.so|libboringssl-compat.so \
     /vendor/lib/libsec-ril.so|libshim_secril.so \
     /vendor/lib/libsec-ril-dsds.so|libshim_secril.so \
-    /system/lib/hw/camera.vendor.msm8916.so|libcamera_shim.so \
-    /system/vendor/lib/libizat_core.so|libshim_gps.so \
-    /system/vendor/lib/libqomx_jpegenc.so|libboringssl-compat.so \
-    /system/vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so|libbase_shim.so \
-    /system/vendor/lib/libgeofence.so|liblocadapterbase_shim.so \
+    /vendor/lib/hw/camera.vendor.msm8916.so|libcamera_shim.so \
+    /vendor/lib/libizat_core.so|libshim_gps.so \
+    /vendor/lib/libqomx_jpegenc.so|libboringssl-compat.so \
+    /vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so|libbase_shim.so \
+    /vendor/lib/libgeofence.so|liblocadapterbase_shim.so \
     
 # Radio manifest
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/Manifest/treble-manifest.xml

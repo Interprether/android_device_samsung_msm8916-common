@@ -23,3 +23,5 @@ group: AID_RADIO
 caps: 0
 
 
+[AID_VENDOR_FM_RADIO]
+value: 2900
