@@ -1,0 +1,10 @@
+# Allow the QTI AIDL Power HAL to register its services with servicemanager
+allow hal_power_default hal_power_service:service_manager { add find };
+
+# Allow servicemanager to inspect the power HAL process
+allow servicemanager hal_power_default:dir search;
+allow servicemanager hal_power_default:file { open read };
+
+
+allow servicemanager hal_power_default:process getattr;
+add_service(hal_power_default, hal_power_service)

@@ -11,3 +11,11 @@ allow vendor_init time_data_file:dir { create setattr };
 allow vendor_init tombstone_data_file:dir { add_name search setattr write };
 allow vendor_init vfat:dir search;
 
+# Link RIL DB script
+allow vendor_init vendor_shell_exec:file { execute execute_no_trans open read };
+allow vendor_init sysfs:file write;
+allow vendor_init sysfs:dir search;
+
+allow vendor_init radio_data_file:file { read write open getattr setattr };
+allow vendor_init radio_data_file:dir { search open read getattr setattr };
+

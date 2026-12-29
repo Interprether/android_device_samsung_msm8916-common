@@ -1,0 +1,12 @@
+# btnvtool is declared in device/qcom/sepolicy-legacy/common/bluetooth.te as
+# `type btnvtool, bluetoothdomain;` — it has the bluetoothdomain attribute but
+# not the `domain` attribute, so the r role doesn't contain it and init cannot
+# compute a valid process context. Add the domain attribute so the transition
+# from init to btnvtool becomes valid.
+typeattribute btnvtool domain;
+
+init_daemon_domain(btnvtool)
+
+allow btnvtool persist_file:dir search;
+allow btnvtool persist_file:file r_file_perms;
+get_prop(btnvtool, bluetooth_prop)

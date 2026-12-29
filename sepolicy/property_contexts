@@ -1,2 +1,6 @@
 # FastCharge
 persist.vendor.fastcharge.enabled     u:object_r:fastcharge_prop:s0
+
+# Camera
+persist.soc_camera.flicker            u:object_r:exported_camera_prop:s0
+service.camera.hdmi_preview           u:object_r:exported_camera_prop:s0

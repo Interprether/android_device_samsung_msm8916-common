@@ -11,4 +11,7 @@ allow rild system_data_file:dir { add_name remove_name write };
 allow rild system_data_file:file { create open read setattr unlink write };
 allow rild unlabeled:dir search;
 allow rild unlabeled:file { getattr open read };
+allow rild imei_efs_file:dir r_dir_perms;
+allow rild imei_efs_file:file r_file_perms;
 
+allow rild system_app_data_file:dir { getattr search };

@@ -1,0 +1,15 @@
+type vendor_hal_light, domain;
+type vendor_hal_light_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_hal_light)
+hal_server_domain(vendor_hal_light, hal_light)
+add_service(vendor_hal_light, hal_light_service)
+
+# Allow system_server's watchdog to kill/restart the light HAL if it hangs
+allow system_server vendor_hal_light:process signal;
+
+
+
+# Reveal sysfs denials that may be causing the hang (dontaudit'ed currently)
+auditallow vendor_hal_light sysfs:file { read write open getattr };
+auditallow vendor_hal_light sysfs_leds:file { read write open getattr };

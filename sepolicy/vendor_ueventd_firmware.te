@@ -1,0 +1,7 @@
+# Reveal firmware denials that may be dontaudit'ed
+auditallow ueventd firmware_file:file { read open getattr };
+auditallow ueventd firmware_file:dir { search read open };
+
+# Also try explicit allow in case the denial is real
+allow ueventd firmware_file:file { read open getattr };
+allow ueventd firmware_file:dir { search read open };

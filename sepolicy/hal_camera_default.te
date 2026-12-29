@@ -1,0 +1,10 @@
+# Allow camera HAL to call mediaserver over binder
+binder_call(hal_camera_default, mediaserver)
+
+# Allow setting the camera flicker property
+set_prop(hal_camera_default, exported_camera_prop)
+
+allow hal_camera_default sysfs_camera:dir search;
+allow hal_camera_default sysfs_camera:file r_file_perms;
+
+allow hal_camera_default default_android_vndservice:service_manager find;

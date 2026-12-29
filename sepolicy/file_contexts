@@ -18,3 +18,25 @@
 
 # Sysfs entry for the FastCharge node
 /sys/kernel/fast_charge(/.*)?                           u:object_r:sysfs_fastcharge_switch:s0
+
+
+# Light HAL
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.msm8916    u:object_r:vendor_hal_light_exec:s0
+
+# LiveDisplay HAL (Samsung QCOM variant)
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay@2\.0-service\.samsung-qcom    u:object_r:vendor_hal_lineage_livedisplay_qti_exec:s0
+
+# RIL database linking script
+/(vendor|system/vendor)/bin/init\.link_ril_db\.sh    u:object_r:vendor_shell_exec:s0
+
+
+/sys/devices/virtual/mdnie/mdnie(/.*)?           u:object_r:sysfs_livedisplay_tuneable:s0
+/sys/devices/virtual/lcd/panel/power_reduce      u:object_r:sysfs_livedisplay_tuneable:s0
+
+
+
+/dev/alarm          u:object_r:alarm_device:s0
+
+/(vendor|system/vendor)/bin/init\.qcom\.fm\.sh              u:object_r:qti_init_shell_exec:s0
+
+/efs/wifi(/.*)?        u:object_r:wifi_efs_file:s0
