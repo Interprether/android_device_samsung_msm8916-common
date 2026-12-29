@@ -131,8 +131,6 @@ static char *camera_fixup_getparams(int id, const char *settings)
      */
     params.set(KEY_VIDEO_HFR_VALUES, "off");
 
-    params.set(android::CameraParameters::KEY_SUPPORTED_PREVIEW_SIZES, "640x360,640x480,352x288,320x240,176x144");
-
     /* Enforce video-snapshot-supported to true */
     params.set(android::CameraParameters::KEY_VIDEO_SNAPSHOT_SUPPORTED, "true");
 
@@ -153,27 +151,11 @@ static char *camera_fixup_setparams(struct camera_device *device, const char *se
     android::CameraParameters params;
     params.unflatten(android::String8(settings));
 
-#if !LOG_NDEBUG
-    ALOGV("%s: original parameters:", __FUNCTION__);
-    params.dump();
-#endif
-
-    params.set(android::CameraParameters::KEY_SUPPORTED_PREVIEW_SIZES, "640x360,640x480,528x432,352x288,320x240,176x144");
-    params.set(android::CameraParameters::KEY_PREVIEW_FPS_RANGE, "7500,30000");
-
     android::String8 strParams = params.flatten();
-
     if (fixed_set_params[id])
         free(fixed_set_params[id]);
     fixed_set_params[id] = strdup(strParams.string());
-    char *ret = fixed_set_params[id];
-
-#if !LOG_NDEBUG
-    ALOGV("%s: fixed parameters:", __FUNCTION__);
-    params.dump();
-#endif
-
-    return ret;
+    return fixed_set_params[id];
 }
 
 /*******************************************************************
@@ -312,7 +294,8 @@ static int camera_store_meta_data_in_buffers(struct camera_device *device,
     ALOGV("%s->%08X->%08X", __FUNCTION__, (uintptr_t)device,
             (uintptr_t)(((wrapper_camera_device_t*)device)->vendor));
 
-    return VENDOR_CALL(device, store_meta_data_in_buffers, enable);
+    VENDOR_CALL(device, store_meta_data_in_buffers, 0);
+    return enable ? -EINVAL : 0;
 }
 
 static int camera_start_recording(struct camera_device *device)
@@ -417,6 +400,9 @@ static int camera_set_parameters(struct camera_device *device,
     tmp = camera_fixup_setparams(device, params);
 
     int ret = VENDOR_CALL(device, set_parameters, tmp);
+    if (ret != 0) {
+        ALOGE("%s: set_parameters failed (%d): %s", __FUNCTION__, ret, tmp);
+    }
     return ret;
 }
 
