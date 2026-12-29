@@ -53,7 +53,9 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     camera.disable_treble=true \
     camera2.portability.force_api=1 \
-    debug.camcorder.disablemeta=true
+    debug.camcorder.disablemeta=1 \
+    persist.camera.HAL3.enabled=0 \
+    persist.vendor.camera.HAL3.enabled=0
 
 # Charger
 PRODUCT_PRODUCT_PROPERTIES += \
@@ -170,7 +172,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ril.subscription.types=NV,RUIM \
     DEVICE_PROVISIONED=1 \
     rild.libpath=/vendor/lib/libsec-ril.so \
-    ro.multisim.set_audio_params=true
+    ro.multisim.set_audio_params=true \
+    rild.libargs=-d /dev/smd0
     
 # SAMP SPCM
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -195,7 +198,3 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.debug.wfd.enable=1 \
     persist.sys.wfd.virtual=0
-
-# ZRAM - Size in MB
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.config.zram.size=128
