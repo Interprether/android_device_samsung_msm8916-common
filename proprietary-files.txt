@@ -175,9 +175,7 @@ vendor/lib/libscve_mv.so
 vendor/lib/libscve.so
 
 # Perf
-vendor/bin/perfd:bin/perfd
 vendor/lib/libqti-at.so
-vendor/lib/libqti-perfd-client.so
 
 # Post-processing
 vendor/lib/libmm-als.so
@@ -198,7 +196,6 @@ bin/port-bridge:vendor/bin/port-bridge
 bin/qmuxd:vendor/bin/qmuxd
 bin/rmt_storage:vendor/bin/rmt_storage
 bin/radish:vendor/bin/radish
-bin/perfd:vendor/bin/perfd
 bin/wlandutservice:vendor/bin/wlandutservice
 lib/libwcnftms.so:vendor/lib/libwcnftms.so
 etc/plmn_delta.bin
@@ -215,7 +212,6 @@ vendor/lib/libperipheral_client.so
 vendor/lib/libsubsystem_control.so
 vendor/lib/libSubSystemShutdown.so
 vendor/lib/libxml.so
-vendor/lib/libqti-perfd-client.so
 vendor/lib/libqti-at.so
 
 # RIL
