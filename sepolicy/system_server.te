@@ -15,3 +15,6 @@ get_prop(system_server, userspace_reboot_config_prop);
 
 #Camera
 get_prop(system_server, exported_camera_prop);
+
+allow system_server app_efs_file:dir search;
+allow system_server app_efs_file:file { getattr open read };
